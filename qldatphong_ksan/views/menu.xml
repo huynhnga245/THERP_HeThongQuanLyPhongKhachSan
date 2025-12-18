@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu chính -->
+    <menuitem id="menu_quanly_khachsan" name="Quản lý Đặt Phòng Khách sạn"/>
+
+    <!-- Menu con: Đặt Phòng -->
+    <menuitem id="menu_datphong"
+              name="Đặt Phòng"
+              parent="menu_quanly_khachsan"
+              sequence="30"/>
+    <menuitem id="menu_datphong_action"
+              name="Phiếu Đặt Phòng"
+              parent="menu_datphong"
+              action="action_khachsan_datphong"
+              sequence="1"/>
+
+    <!-- Menu con: Dịch vụ -->
+    <menuitem id="menu_dichvu"
+              name="Quản lý Dịch vụ"
+              parent="menu_quanly_khachsan"
+              sequence="20"/>
+    <menuitem id="menu_dichvu_action"
+              name="Danh sách Dịch vụ"
+              parent="menu_dichvu"
+              action="action_khachsan_dichvu"
+              sequence="1"/>
+</odoo>

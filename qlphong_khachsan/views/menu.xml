@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- 5️⃣ MENU -->
+        <menuitem id="menu_khachsan_root" name="Quản Lý Phòng Khách Sạn"/>
+
+        <!-- Action: Phòng -->
+        <record id="action_window_khachsan_phong" model="ir.actions.act_window">
+            <field name="name">Phòng Khách Sạn</field>
+            <field name="res_model">khachsan.phong</field>
+            <field name="view_mode">kanban,form</field>
+        </record>
+
+        <!-- Action: Tiện Ích -->
+        <record id="action_window_khachsan_tienich" model="ir.actions.act_window">
+            <field name="name">Tiện Ích</field>
+            <field name="res_model">khachsan.tienich</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menu: Phòng -->
+        <menuitem id="menu_action_khachsan_phong"
+                  name="Phòng"
+                  parent="menu_khachsan_root"
+                  action="action_window_khachsan_phong"
+                  sequence="1"/>
+
+        <!-- Menu: Tiện Ích -->
+        <menuitem id="menu_action_khachsan_tienich"
+                  name="Tiện Ích"
+                  parent="menu_khachsan_root"
+                  action="action_window_khachsan_tienich"
+                  sequence="2"/>
+
+    </data>
+</odoo>

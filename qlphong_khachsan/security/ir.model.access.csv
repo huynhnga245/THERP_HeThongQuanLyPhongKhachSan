@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_phong,access_phong,model_khachsan_phong,,1,1,1,1
+access_dichvu,access_dichvu,model_khachsan_tienich,,1,1,1,1

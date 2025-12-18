@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="category_datphong" model="ir.module.category">
+            <field name="name">Quản lý Đặt Phòng</field>
+            <field name="description">Module quản lý phiếu đặt phòng khách sạn</field>
+            <field name="sequence">20</field>
+        </record>
+    </data>
+</odoo>

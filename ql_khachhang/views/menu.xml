@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu root -->
+    <menuitem id="menu_partner_ql_root"
+              name="Quản Lý Khách Hàng"
+              sequence="5"/>
+
+    <!-- Action: danh sách khách hàng -->
+    <record id="action_partner_list_ql" model="ir.actions.act_window">
+        <field name="name">Danh Sách Khách Hàng</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_partner_list_ql"/>
+    </record>
+
+    <!-- Menu con -->
+    <menuitem id="menu_partner_ql"
+              name="Danh Sách Khách Hàng"
+              parent="menu_partner_ql_root"
+              action="action_partner_list_ql"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===========================
+          LIST VIEW
+    ============================ -->
+    <record id="view_partner_list_ql" model="ir.ui.view">
+        <field name="name">res.partner.list.ql</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Khách Hàng">
+                <field name="ma_khachhang"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="customer_type"/>
+                <field name="total_spent"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ===========================
+          FORM VIEW (ENHANCED)
+    ============================ -->
+    <record id="view_partner_form_ql" model="ir.ui.view">
+        <field name="name">res.partner.form.ql</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- =====================================
+                 THÔNG TIN CÁ NHÂN – Đặt dưới Mã Số Thuế
+            ====================================== -->
+            <xpath expr="//group[.//field[@name='vat']]" position="after">
+                <group col="2">
+                    <group>
+                        <field name="ma_khachhang"/>
+                        <field name="cmnd_cccd"/>
+                        <field name="ngay_sinh"/>
+                        <field name="gioi_tinh"/>
+                    </group>
+                    <group>
+                        <field name="quoc_tich"/>
+                        <field name="nghe_nghiep"/>
+                        <field name="dia_chi_thuong_tru"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <!-- =====================================
+                 THÊM CÁC TAB RIÊNG
+            ====================================== -->
+            <xpath expr="//notebook" position="inside">
+
+                <!-- TAB SỞ THÍCH & HÀNH VI -->
+                <page string="⭐ Sở Thích &amp; Hành Vi">
+                    <group col="2">
+                        <!-- CỘT TRÁI -->
+                        <group string="SỞ THÍCH DỊCH VỤ">
+                            <field name="dich_vu_them_yeu_thich"/>
+                            <field name="hinh_thuc_dat_phong"/>
+                            <field name="loai_phong_yeu_thich"/>
+                        </group>
+                        <!-- CỘT PHẢI -->
+                        <group string="ẨM THỰC &amp; DU LỊCH">
+                            <field name="so_thich_do_an"/>
+                            <field name="so_thich_do_uong"/>
+                            <field name="so_thich_dich_vu_spa"/>
+                            <field name="so_thich_du_lich"/>
+                        </group>
+                    </group>
+                </page>
+
+                <!-- TAB TÀI CHÍNH -->
+                <page string="💰 Tài Chính">
+                    <group string="Tổng Quan Chi Tiêu" col="2">
+                        <field name="total_spent" readonly="1"/>
+                        <field name="chi_tieu_trung_binh"/>
+                        <field name="chi_tieu_cao_nhat"/>
+                        <field name="chi_tieu_thap_nhat"/>
+                    </group>
+                </page>
+
+                <!-- TAB QUẢN LÝ -->
+                <page string="⚙️ Quản Lý">
+                    <group string="Thông Tin Quản Lý" col="2">
+                        <field name="nhan_vien_phu_trach"/>
+                        <field name="ghi_chu_noi_bo"/>
+                        <field name="uu_dai_dac_biet"/>
+                    </group>
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

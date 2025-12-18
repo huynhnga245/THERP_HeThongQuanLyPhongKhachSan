@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ================= SEARCH VIEW ================= -->
+        <record id="view_employee_search_full" model="ir.ui.view">
+            <field name="name">hr.employee.search.full</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="ma_nhan_vien"/>
+                    <field name="sdt"/>
+                    <field name="trang_thai"/>
+                </xpath>
+                <xpath expr="//filter[@name='inactive']" position="after">
+                    <separator/>
+                    <filter string="Đang làm" name="dang_lam" domain="[('trang_thai','=','dang_lam')]"/>
+                    <filter string="Thử việc" name="thu_viec" domain="[('trang_thai','=','thu_viec')]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- ================= LIST VIEW ================= -->
+        <record id="view_employee_list_full" model="ir.ui.view">
+            <field name="name">hr.employee.list.full</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="ma_nhan_vien"/>
+                </xpath>
+                <xpath expr="//field[@name='job_id']" position="after">
+                    <field name="sdt"/>
+                    <field name="trang_thai"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- ================= FORM VIEW ================= -->
+        <record id="view_employee_form_full" model="ir.ui.view">
+            <field name="name">hr.employee.form.full</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Mã nhân viên -->
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="ma_nhan_vien"/>
+                </xpath>
+
+                <!-- ========== GỘP BỔ SUNG VÀO TAB THÔNG TIN CÔNG VIỆC ========== -->
+                <xpath expr="//page[@name='public']//div[@id='o_work_employee_main']/group[1]" position="before">
+                    <group string="Thông tin công việc (Bổ sung)">
+                        <group>
+                            <field name="chuc_vu"/>
+                            <field name="trang_thai"/>
+                        </group>
+                        <group>
+                            <field name="lich_lam_viec"/>
+                            <field name="ngay_bat_dau_lam_viec"/>
+                            <field name="ngay_ket_thuc_lam_viec"/>
+                        </group>
+                        <group>
+                            <field name="loai_nhan_vien"/>
+                            <field name="phong_ban"/>
+                        </group>
+                    </group>
+                </xpath>
+
+                <!-- ================= CÁC TAB KHÁC ================= -->
+                <xpath expr="//notebook" position="inside">
+
+                    <!-- Học vấn -->
+                    <page string="Học vấn" name="education_custom">
+                        <group colspan="2">
+                            <group>
+                                <field name="trinh_do_chuyen_mon"/>
+                                <field name="chuyen_nganh"/>
+                            </group>
+                            <group>
+                                <field name="truong_tot_nghiep"/>
+                                <field name="nam_tot_nghiep"/>
+                                <field name="chung_chi"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <!-- Liên hệ khẩn cấp -->
+                    <page string="Liên hệ khẩn cấp" name="emergency_contact_custom">
+                        <group colspan="2">
+                            <group>
+                                <field name="nguoi_lien_he_khan_cap"/>
+                                <field name="moi_quan_he"/>
+                            </group>
+                            <group>
+                                <field name="sdt_nguoi_lien_he"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <!-- Lương -->
+                    <page string="Lương" name="salary_custom">
+                        <group colspan="2">
+                            <group>
+                                <field name="luong_co_ban"/>
+                                <field name="phu_cap"/>
+                                <field name="he_so_luong"/>
+                                <field name="hinh_thuc_tra_luong"/>
+                            </group>
+                            <group>
+                                <field name="so_tai_khoan"/>
+                                <field name="ngan_hang"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <!-- Bảo hiểm -->
+                    <page string="Bảo hiểm" name="insurance_custom">
+                        <group colspan="2">
+                            <field name="ma_bao_hiem_xa_hoi"/>
+                            <field name="so_the_bao_hiem_y_te"/>
+                        </group>
+                    </page>
+
+                    <!-- Sức khỏe -->
+                    <page string="Sức khỏe" name="health_custom">
+                        <group colspan="2">
+                            <field name="trang_thai_suc_khoe"/>
+                            <field name="nhom_mau"/>
+                        </group>
+                    </page>
+
+                    <!-- Ghi chú -->
+                    <page string="Ghi chú" name="notes_custom">
+                        <group>
+                            <field name="ghi_chu"/>
+                        </group>
+                    </page>
+
+                </xpath>
+            </field>
+        </record>
+
+        <!-- ================= ACTION WINDOW ================= -->
+        <record id="action_employee_full" model="ir.actions.act_window">
+            <field name="name">Nhân viên</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_employee_list_full"/>
+            <field name="search_view_id" ref="view_employee_search_full"/>
+        </record>
+
+
+    </data>
+</odoo>

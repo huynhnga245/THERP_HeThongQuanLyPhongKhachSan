@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_khachsan_dichvu,access_khachsan_dichvu,model_khachsan_dichvu,,1,1,1,1
+access_khachsan_datphong,access_khachsan_datphong,model_khachsan_datphong,,1,1,1,1
+access_khachsan_datphong_line,access_khachsan_datphong_line,model_khachsan_datphong_line,,1,1,1,1
